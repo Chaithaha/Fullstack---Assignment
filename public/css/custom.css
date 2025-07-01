@@ -1,0 +1,51 @@
+body {
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e0e7ff 100%);
+  min-height: 100vh;
+}
+
+.navbar, .btn-primary {
+  background: linear-gradient(90deg, #4B0082 60%, #6a11cb 100%);
+  color: #fff !important;
+  border: none;
+  transition: box-shadow 0.2s;
+}
+
+.btn-primary:hover, .btn-success:hover {
+  box-shadow: 0 4px 16px rgba(75,0,130,0.15);
+}
+
+.btn-success {
+  background: linear-gradient(90deg, #228B22 60%, #43e97b 100%);
+  border: none;
+  color: #fff !important;
+  transition: box-shadow 0.2s;
+}
+
+.btn-danger {
+  transition: transform 0.1s;
+}
+.btn-danger:hover {
+  transform: scale(1.08);
+}
+
+.table-hover tbody tr:hover {
+  background-color: #e0e7ff !important;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #4B0082;
+  box-shadow: 0 0 0 0.2rem rgba(75,0,130,0.15);
+}
+
+.container, .card {
+  animation: fadeIn 0.7s;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px);}
+  to { opacity: 1; transform: none;}
+}
+
+h1, h2, h3, h4, h5 {
+  color: #4B0082;
+} 

@@ -1,0 +1,44 @@
+extends layout
+
+block content
+  ul.nav.nav-tabs.mb-4
+    li.nav-item
+      a.nav-link(class=(activeTab === 'projects' ? 'active' : '') href='/admin/projects')
+        i.fas.fa-folder-open.me-2
+        | Projects
+    li.nav-item
+      a.nav-link(class=(activeTab === 'skills' ? 'active' : '') href='/admin/skills')
+        i.fas.fa-star.me-2
+        | Skills
+  .container.mt-5
+    h1.text-success.mb-4
+      i.fas.fa-star.me-2
+      | Skills Admin
+    form(method="POST" action="/admin/skills" class="mb-4")
+      .row.g-2
+        .col-md-6
+          input.form-control(type="text" name="name" placeholder="Skill Name" required)
+        .col-md-4
+          select.form-select(name="level" required)
+            option(value="Just a newbie") Just a newbie
+            option(value="I know stuff") I know stuff
+            option(value="I was made for this") I was made for this
+        .col-md-2.d-grid
+          button.btn.btn-success(type="submit") Add
+    if skills.length
+      table.table.table-striped.table-success.table-hover
+        thead
+          tr
+            th Name
+            th Level
+            th Actions
+        tbody
+          each skill in skills
+            tr
+              td #{skill.name}
+              td #{skill.level}
+              td
+                form(method="POST" action=`/admin/skills/delete/${skill._id}` onsubmit="return confirm('Delete this skill?')")
+                  button.btn.btn-danger.btn-sm(type="submit") Delete
+    else
+      p.text-muted No skills found. 

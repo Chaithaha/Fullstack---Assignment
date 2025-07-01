@@ -1,0 +1,45 @@
+extends layout
+
+block content
+  ul.nav.nav-tabs.mb-4
+    li.nav-item
+      a.nav-link(class=(activeTab === 'projects' ? 'active' : '') href='/admin/projects')
+        i.fas.fa-folder-open.me-2
+        | Projects
+    li.nav-item
+      a.nav-link(class=(activeTab === 'skills' ? 'active' : '') href='/admin/skills')
+        i.fas.fa-star.me-2
+        | Skills
+  .container.mt-5
+    h1.text-primary.mb-4
+      i.fas.fa-folder-open.me-2
+      | Projects Admin
+    form(method="POST" action="/admin/projects" class="mb-4")
+      .row.g-2
+        .col-md-4
+          input.form-control(type="text" name="title" placeholder="Title" required)
+        .col-md-4
+          input.form-control(type="text" name="description" placeholder="Description" required)
+        .col-md-3
+          input.form-control(type="url" name="link" placeholder="Project Link" required)
+        .col-md-1.d-grid
+          button.btn.btn-primary(type="submit") Add
+    if projects.length
+      table.table.table-striped.table-primary.table-hover
+        thead
+          tr
+            th Title
+            th Description
+            th Link
+            th Actions
+        tbody
+          each project in projects
+            tr
+              td #{project.title}
+              td #{project.description}
+              td: a(href=project.link target="_blank") Link
+              td
+                form(method="POST" action=`/admin/projects/delete/${project._id}` onsubmit="return confirm('Delete this project?')")
+                  button.btn.btn-danger.btn-sm(type="submit") Delete
+    else
+      p.text-muted No projects found. 
